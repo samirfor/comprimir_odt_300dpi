@@ -25,7 +25,7 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
   - Criação automática de ambiente virtual isolado (`venv`) com `Pillow` para compatibilidade com a PEP 668 do Ubuntu 22.04/24.04+.
   - Ações de menu de contexto para gerenciadores de arquivos **GNOME Files (Nautilus)** e **KDE Dolphin**.
 - **Documentação:**
-  - Criação do `README.md` global (visão geral, CLI, caveats, guia de contribuição e Licença MIT).
+  - Criação do `README.md` global (visão geral, CLI, caveats, guia de contribuição e Licença MIT) e do `CHANGELOG.md` na raiz do projeto.
   - Criação dos guias específicos `win/guia_para_windows.md` e `linux/guia_para_linux_e_ubuntu_like.md`.
 
 ### Alterado

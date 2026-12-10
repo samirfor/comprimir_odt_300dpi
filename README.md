@@ -10,6 +10,7 @@ Escolha o guia específico para o seu sistema operacional com instruções detal
 
 * 🪟 **[Guia para Windows (`guia_para_windows.md`)](./comprimir_odt_300dpi_release/win/guia_para_windows.md)** — Uso portátil (`.exe` ou Python), instalador via Inno Setup (`Setup_ComprimirODT300DPI.exe`) e integração com o menu de contexto do Windows Explorer.
 * 🐧 **[Guia para Linux / Ubuntu-like (`guia_para_linux_e_ubuntu_like.md`)](./comprimir_odt_300dpi_release/linux/guia_para_linux_e_ubuntu_like.md)** — Uso via linha de comando, instalador automático com ambiente isolado (`install_ubuntu.sh`) e integração com GNOME Files (Nautilus) e KDE Dolphin.
+* 📋 **[Changelog (`CHANGELOG.md`)](./CHANGELOG.md)** — Histórico de versões e alterações notáveis do projeto.
 
 ---
 
