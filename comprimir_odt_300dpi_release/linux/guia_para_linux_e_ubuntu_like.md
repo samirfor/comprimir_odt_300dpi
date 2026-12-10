@@ -77,18 +77,40 @@ Para remover completamente a aplicação, o `venv` e os atalhos de menu de conte
 
 * **GNOME Files (Nautilus — padrão no Ubuntu):**
   1. Selecione um ou mais arquivos `.odt`.
-  2. Clique com o **botão direito** > **Scripts** > **Comprimir ODT (300 DPI)**.
+  2. Clique com o **botão direito** > **Scripts** e escolha:
+     * **Comprimir ODT (valores padrão)**
+     * **Comprimir ODT (DPI/qualidade personalizados)**
 * **KDE Dolphin (Kubuntu / KDE Neon):**
   1. Selecione um ou mais arquivos `.odt`.
-  2. Clique com o **botão direito** > **Comprimir ODT** > **Comprimir imagens (300 DPI / JPEG 80%)**.
+  2. Clique com o **botão direito** > **Comprimir ODT** e escolha:
+     * **Comprimir imagens (valores padrão)**
+     * **Comprimir com DPI/qualidade personalizados…**
 
-O arquivo `<nome>_300dpi_q80.odt` será gerado na **mesma pasta** do original e aberto automaticamente no LibreOffice Writer.
+A entrada **valores padrão** usa o JSON em `~/.config/comprimir-odt-300dpi/comprimir_odt_300dpi.json`. A entrada personalizada abre o diálogo de DPI/qualidade (com opção **Salvar como padrão**).
+
+O arquivo `<nome>_<dpi>dpi_q<quality>.odt` será gerado na **mesma pasta** do original e aberto automaticamente no LibreOffice Writer.
 
 ### Via Terminal (CLI)
 
 ```bash
 comprimir-odt-300dpi documento.odt --open --skip-first-body-image
+comprimir-odt-300dpi documento.odt --prompt-settings --open --skip-first-body-image
 ```
+
+### Configuração padrão (JSON)
+
+Criado na instalação (se ainda não existir) e na primeira execução:
+
+`~/.config/comprimir-odt-300dpi/comprimir_odt_300dpi.json`
+
+```json
+{
+  "dpi": 300,
+  "quality": 80
+}
+```
+
+A desinstalação **não remove** este arquivo (preferências do usuário).
 
 ---
 

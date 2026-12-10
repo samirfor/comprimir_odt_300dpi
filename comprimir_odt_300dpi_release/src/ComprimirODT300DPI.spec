@@ -2,11 +2,11 @@
 
 
 a = Analysis(
-    ['C:/Users/S/Dropbox/work/pefoce/comprimir_odt_300dpi.py'],
+    ['comprimir_odt_300dpi.py'],
     pathex=[],
     binaries=[],
     datas=[],
-    hiddenimports=[],
+    hiddenimports=['tkinter', 'tkinter.ttk', 'tkinter.messagebox'],
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],

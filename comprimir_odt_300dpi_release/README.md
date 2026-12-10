@@ -8,9 +8,9 @@ Ferramenta multiplataforma (Windows e Linux) desenvolvida para otimizar o tamanh
 
 Escolha o guia específico para o seu sistema operacional com instruções detalhadas de uso portátil (sem instalação), instalação com menu de contexto e empacotamento:
 
-* 🪟 **[Guia para Windows (`guia_para_windows.md`)](./win/guia_para_windows.md)** — Uso portátil (`.exe` ou Python), instalador via Inno Setup (`Setup_ComprimirODT300DPI.exe`) e integração com o menu de contexto do Windows Explorer.
-* 🐧 **[Guia para Linux / Ubuntu-like (`guia_para_linux_e_ubuntu_like.md`)](./linux/guia_para_linux_e_ubuntu_like.md)** — Uso via linha de comando, instalador automático com ambiente isolado (`install_ubuntu.sh`) e integração com GNOME Files (Nautilus) e KDE Dolphin.
-* 📋 **[Changelog (`CHANGELOG.md`)](../CHANGELOG.md)** — Histórico de versões e alterações notáveis do projeto.
+* 🪟 **[Guia para Windows (`guia_para_windows.md`)](./comprimir_odt_300dpi_release/win/guia_para_windows.md)** — Uso portátil (`.exe` ou Python), instalador via Inno Setup (`Setup_ComprimirODT300DPI.exe`) e integração com o menu de contexto do Windows Explorer.
+* 🐧 **[Guia para Linux / Ubuntu-like (`guia_para_linux_e_ubuntu_like.md`)](./comprimir_odt_300dpi_release/linux/guia_para_linux_e_ubuntu_like.md)** — Uso via linha de comando, instalador automático com ambiente isolado (`install_ubuntu.sh`) e integração com GNOME Files (Nautilus) e KDE Dolphin.
+* 📋 **[Changelog (`CHANGELOG.md`)](./CHANGELOG.md)** — Histórico de versões e alterações notáveis do projeto.
 
 ---
 
@@ -18,9 +18,10 @@ Escolha o guia específico para o seu sistema operacional com instruções detal
 
 * **Redimensionamento inteligente (300 DPI):** lê as dimensões físicas de exibição (`svg:width` e `svg:height`) definidas no quadro (`draw:frame`) de cada imagem no `content.xml` e recalcula os pixels exatos para **300 DPI**.
 * **Preservação de proporção:** calcula a escala mantendo rigorosamente o *aspect ratio* original da imagem, evitando qualquer achatamento ou distorção. Nunca amplia imagens que já estejam abaixo de 300 DPI.
-* **Compressão equilibrada:** converte e regrava as imagens elegíveis em **JPEG com qualidade 80% (`optimize=True`)** utilizando reamostragem **Lanczos** (`Image.Resampling.LANCZOS`), oferecendo alta nitidez com expressiva redução de tamanho.
+* **Compressão equilibrada:** converte e regrava as imagens elegíveis em **JPEG** (`optimize=True`) com qualidade configurável (padrão **80%**) utilizando reamostragem **Lanczos** (`Image.Resampling.LANCZOS`).
+* **Configuração persistente:** DPI e qualidade padrão ficam em `comprimir_odt_300dpi.json` (editável à mão ou via diálogo “Salvar como padrão”).
 * **Atualização estrutural do pacote ODF:** remonta o arquivo `.odt` mantendo a integridade da estrutura ZIP (incluindo `mimetype` sem compressão, conforme especificação ODF) e atualiza os `media-type` no `META-INF/manifest.xml` para `image/jpeg`.
-* **Preservação do arquivo original:** nunca sobrescreve o documento original. Gera um novo arquivo ao lado do original com o sufixo `_300dpi_q80.odt` (ex.: `documento_300dpi_q80.odt`).
+* **Preservação do arquivo original:** nunca sobrescreve o documento original. Gera um novo arquivo ao lado do original com o sufixo `_<dpi>dpi_q<quality>.odt` (ex.: `documento_300dpi_q80.odt`).
 * **Abertura automática:** quando acionado com a flag `--open` (padrão nos atalhos de menu de contexto), abre automaticamente o documento otimizado no LibreOffice Writer ao concluir.
 
 ---
@@ -41,17 +42,42 @@ O script principal (`comprimir_odt_300dpi.py`) aceita os seguintes argumentos em
 | Parâmetro | Descrição | Padrão |
 | :--- | :--- | :--- |
 | `entrada` | Caminho do arquivo `.odt` de origem (obrigatório). | — |
-| `-o`, `--saida` | Caminho customizado para o arquivo `.odt` de saída. | `<nome>_300dpi_q80.odt` |
-| `--dpi` | Resolução alvo em DPI para o redimensionamento. | `300` |
-| `--quality` | Qualidade de compressão JPEG (de `1` a `100`). | `80` |
+| `-o`, `--saida` | Caminho customizado para o arquivo `.odt` de saída. | `<nome>_<dpi>dpi_q<quality>.odt` |
+| `--dpi` | Resolução alvo em DPI para o redimensionamento. | Valor do JSON (fallback `300`) |
+| `--quality` | Qualidade de compressão JPEG (de `1` a `100`). | Valor do JSON (fallback `80`) |
+| `--prompt-settings` | Abre diálogo para escolher DPI e qualidade (opção de salvar como padrão). | Desativado |
 | `--skip-first-body-image` | Ignora também a primeira imagem do corpo do texto (útil quando a capa não tem quebra de página explícita no XML). | Desativado |
 | `--open` | Abre automaticamente o arquivo gerado no LibreOffice Writer após concluir. | Desativado |
+
+Precedência: flags CLI → diálogo (`--prompt-settings`) → arquivo JSON → fallback 300/80.
 
 Exemplo básico:
 
 ```bash
 python comprimir_odt_300dpi.py "documento.odt" --open --skip-first-body-image
 ```
+
+Exemplo com diálogo:
+
+```bash
+python comprimir_odt_300dpi.py "documento.odt" --prompt-settings --open --skip-first-body-image
+```
+
+## 🧾 Arquivo de configuração (`comprimir_odt_300dpi.json`)
+
+```json
+{
+  "dpi": 300,
+  "quality": 80
+}
+```
+
+| Sistema | Caminho |
+| :--- | :--- |
+| Windows | `%LOCALAPPDATA%\ComprimirODT300DPI\comprimir_odt_300dpi.json` |
+| Linux | `~/.config/comprimir-odt-300dpi/comprimir_odt_300dpi.json` |
+
+O arquivo é criado automaticamente na primeira execução. No menu de contexto há duas ações: **valores padrão** (usa o JSON) e **DPI/qualidade personalizados…** (abre o diálogo).
 
 ---
 

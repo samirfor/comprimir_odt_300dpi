@@ -2,11 +2,13 @@ from __future__ import annotations
 
 import argparse
 import io
+import json
 import math
 import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import zipfile
 from pathlib import Path
@@ -26,8 +28,162 @@ NS = {
     "manifest": "urn:oasis:names:tc:opendocument:xmlns:manifest:1.0",
 }
 
+DEFAULT_DPI = 300
+DEFAULT_QUALITY = 80
+CONFIG_FILENAME = "comprimir_odt_300dpi.json"
+MIN_DPI = 72
+MIN_QUALITY = 1
+MAX_QUALITY = 100
+
 for prefix, uri in NS.items():
     ET.register_namespace(prefix, uri)
+
+
+def default_config_path() -> Path:
+    """Resolve o caminho do JSON de configuração (Windows / Linux / script portátil)."""
+    if getattr(sys, "frozen", False):
+        base = Path(sys.executable).resolve().parent
+        if os.name == "nt":
+            local = os.environ.get("LOCALAPPDATA")
+            if local:
+                return Path(local) / "ComprimirODT300DPI" / CONFIG_FILENAME
+        return base / CONFIG_FILENAME
+
+    if os.name == "nt":
+        local = os.environ.get("LOCALAPPDATA")
+        if local:
+            return Path(local) / "ComprimirODT300DPI" / CONFIG_FILENAME
+    else:
+        xdg = os.environ.get("XDG_CONFIG_HOME")
+        config_home = Path(xdg) if xdg else Path.home() / ".config"
+        return config_home / "comprimir-odt-300dpi" / CONFIG_FILENAME
+
+    return Path(__file__).resolve().parent / CONFIG_FILENAME
+
+
+def _clamp_settings(dpi: int, quality: int) -> Tuple[int, int]:
+    dpi = max(MIN_DPI, int(dpi))
+    quality = min(MAX_QUALITY, max(MIN_QUALITY, int(quality)))
+    return dpi, quality
+
+
+def save_settings(dpi: int, quality: int, path: Optional[Path] = None) -> Path:
+    """Grava DPI e qualidade no JSON de configuração."""
+    dpi, quality = _clamp_settings(dpi, quality)
+    cfg_path = path or default_config_path()
+    cfg_path.parent.mkdir(parents=True, exist_ok=True)
+    payload = {"dpi": dpi, "quality": quality}
+    cfg_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return cfg_path
+
+
+def load_settings(path: Optional[Path] = None) -> Tuple[int, int]:
+    """
+    Lê DPI e qualidade do JSON. Se ausente/inválido, usa fallback 300/80
+    e cria o arquivo com esses valores.
+    """
+    cfg_path = path or default_config_path()
+    if cfg_path.exists():
+        try:
+            data = json.loads(cfg_path.read_text(encoding="utf-8"))
+            dpi = int(data.get("dpi", DEFAULT_DPI))
+            quality = int(data.get("quality", DEFAULT_QUALITY))
+            return _clamp_settings(dpi, quality)
+        except (OSError, ValueError, TypeError, json.JSONDecodeError):
+            pass
+
+    save_settings(DEFAULT_DPI, DEFAULT_QUALITY, cfg_path)
+    return DEFAULT_DPI, DEFAULT_QUALITY
+
+
+def prompt_dpi_quality(
+    default_dpi: int = DEFAULT_DPI,
+    default_quality: int = DEFAULT_QUALITY,
+) -> Optional[Tuple[int, int, bool]]:
+    """
+    Abre diálogo tkinter para DPI e qualidade JPEG.
+    Retorna (dpi, quality, save_as_default) ou None se cancelado.
+    """
+    try:
+        import tkinter as tk
+        from tkinter import messagebox, ttk
+    except ImportError:
+        print("[ERRO] tkinter indisponível; não foi possível abrir o diálogo de configurações.")
+        return None
+
+    result: Dict[str, Optional[Tuple[int, int, bool]]] = {"value": None}
+
+    root = tk.Tk()
+    root.title("Comprimir ODT — DPI e qualidade")
+    root.resizable(False, False)
+    root.attributes("-topmost", True)
+
+    frame = ttk.Frame(root, padding=12)
+    frame.grid(row=0, column=0, sticky="nsew")
+
+    ttk.Label(frame, text="DPI:").grid(row=0, column=0, sticky="w", pady=4)
+    dpi_var = tk.StringVar(value=str(default_dpi))
+    dpi_entry = ttk.Entry(frame, textvariable=dpi_var, width=10)
+    dpi_entry.grid(row=0, column=1, sticky="ew", pady=4, padx=(8, 0))
+
+    ttk.Label(frame, text="Qualidade JPEG (%):").grid(row=1, column=0, sticky="w", pady=4)
+    quality_var = tk.StringVar(value=str(default_quality))
+    quality_entry = ttk.Entry(frame, textvariable=quality_var, width=10)
+    quality_entry.grid(row=1, column=1, sticky="ew", pady=4, padx=(8, 0))
+
+    save_var = tk.BooleanVar(value=False)
+    ttk.Checkbutton(
+        frame,
+        text="Salvar como padrão",
+        variable=save_var,
+    ).grid(row=2, column=0, columnspan=2, sticky="w", pady=(8, 4))
+
+    def on_ok() -> None:
+        try:
+            dpi = int(dpi_var.get().strip())
+            quality = int(quality_var.get().strip())
+        except ValueError:
+            messagebox.showerror(
+                "Valores inválidos",
+                "Informe números inteiros para DPI e qualidade.",
+                parent=root,
+            )
+            return
+        if dpi < MIN_DPI:
+            messagebox.showerror(
+                "DPI inválido",
+                f"O DPI deve ser maior ou igual a {MIN_DPI}.",
+                parent=root,
+            )
+            return
+        if quality < MIN_QUALITY or quality > MAX_QUALITY:
+            messagebox.showerror(
+                "Qualidade inválida",
+                f"A qualidade JPEG deve estar entre {MIN_QUALITY} e {MAX_QUALITY}.",
+                parent=root,
+            )
+            return
+        result["value"] = (dpi, quality, bool(save_var.get()))
+        root.destroy()
+
+    def on_cancel() -> None:
+        result["value"] = None
+        root.destroy()
+
+    buttons = ttk.Frame(frame)
+    buttons.grid(row=3, column=0, columnspan=2, sticky="e", pady=(12, 0))
+    ttk.Button(buttons, text="Cancelar", command=on_cancel).grid(row=0, column=0, padx=(0, 8))
+    ttk.Button(buttons, text="OK", command=on_ok).grid(row=0, column=1)
+
+    root.protocol("WM_DELETE_WINDOW", on_cancel)
+    dpi_entry.focus_set()
+    root.update_idletasks()
+    w, h = root.winfo_width(), root.winfo_height()
+    x = (root.winfo_screenwidth() - w) // 2
+    y = (root.winfo_screenheight() - h) // 3
+    root.geometry(f"+{x}+{y}")
+    root.mainloop()
+    return result["value"]
 
 
 def parse_length_to_inches(value: Optional[str]) -> Optional[float]:
@@ -107,7 +263,7 @@ def compress_image_bytes(
     dpi: int = 300,
     quality: int = 80,
 ) -> bytes:
-    """Redimensiona com Lanczos (sem distorção) e salva como JPEG 80% a 300 DPI."""
+    """Redimensiona com Lanczos (sem distorção) e salva como JPEG na qualidade/DPI informados."""
     with Image.open(io.BytesIO(raw_bytes)) as img:
         img = ImageOps.exif_transpose(img)
         orig_w, orig_h = img.size
@@ -358,8 +514,13 @@ def process_odt(
 
 
 def main() -> None:
+    cfg_dpi, cfg_quality = load_settings()
+
     parser = argparse.ArgumentParser(
-        description="Comprime imagens do corpo de um .odt para 300 DPI em JPEG 80% (Lanczos) sem distorcer."
+        description=(
+            "Comprime imagens do corpo de um .odt (Lanczos, JPEG) sem distorcer. "
+            f"Padrões vêm de {CONFIG_FILENAME} (fallback {DEFAULT_DPI} DPI / JPEG {DEFAULT_QUALITY}%)."
+        )
     )
     parser.add_argument("entrada", type=Path, help="Caminho do arquivo .odt de entrada")
     parser.add_argument(
@@ -367,10 +528,25 @@ def main() -> None:
         "--saida",
         type=Path,
         default=None,
-        help="Caminho do .odt de saída (padrão: <nome>_300dpi_q80.odt)",
+        help="Caminho do .odt de saída (padrão: <nome>_<dpi>dpi_q<quality>.odt)",
     )
-    parser.add_argument("--dpi", type=int, default=300, help="Resolução alvo em DPI (padrão: 300)")
-    parser.add_argument("--quality", type=int, default=80, help="Qualidade JPEG 1-100 (padrão: 80)")
+    parser.add_argument(
+        "--dpi",
+        type=int,
+        default=None,
+        help=f"Resolução alvo em DPI (padrão do config: {cfg_dpi})",
+    )
+    parser.add_argument(
+        "--quality",
+        type=int,
+        default=None,
+        help=f"Qualidade JPEG 1-100 (padrão do config: {cfg_quality})",
+    )
+    parser.add_argument(
+        "--prompt-settings",
+        action="store_true",
+        help="Abre diálogo para escolher DPI e qualidade JPEG antes de comprimir",
+    )
     parser.add_argument(
         "--skip-first-body-image",
         action="store_true",
@@ -384,12 +560,26 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    saida = args.saida or args.entrada.with_name(f"{args.entrada.stem}_300dpi_q{args.quality}.odt")
+    dpi = cfg_dpi if args.dpi is None else args.dpi
+    quality = cfg_quality if args.quality is None else args.quality
+
+    if args.prompt_settings:
+        prompted = prompt_dpi_quality(default_dpi=dpi, default_quality=quality)
+        if prompted is None:
+            print("Operação cancelada pelo usuário.")
+            sys.exit(0)
+        dpi, quality, save_as_default = prompted
+        if save_as_default:
+            saved = save_settings(dpi, quality)
+            print(f"Padrões salvos em: {saved}")
+
+    dpi, quality = _clamp_settings(dpi, quality)
+    saida = args.saida or args.entrada.with_name(f"{args.entrada.stem}_{dpi}dpi_q{quality}.odt")
     process_odt(
         input_odt=args.entrada,
         output_odt=saida,
-        dpi=args.dpi,
-        quality=args.quality,
+        dpi=dpi,
+        quality=quality,
         skip_first_body_image=args.skip_first_body_image,
         auto_open=args.auto_open,
     )

@@ -44,9 +44,26 @@ O instalador **`Setup_ComprimirODT300DPI.exe`** copia o executável independente
 
 1. Abra o **Windows Explorer** e selecione um ou mais arquivos `.odt`.
 2. Clique com o **botão direito** sobre a seleção.
-3. Clique em **"Comprimir imagens (300 DPI / JPEG 80%)"**.
+3. Escolha uma das ações:
+   * **Comprimir imagens (valores padrão)** — usa DPI/qualidade do arquivo `%LOCALAPPDATA%\ComprimirODT300DPI\comprimir_odt_300dpi.json` (fallback 300/80).
+   * **Comprimir com DPI/qualidade personalizados…** — abre uma janela para informar DPI e qualidade; marque **Salvar como padrão** para gravar no JSON.
 4. Uma janela do Prompt de Comando será exibida brevemente processando as imagens e **fechará automaticamente** ao concluir.
-5. O arquivo otimizado (`<nome>_300dpi_q80.odt`) será salvo na **mesma pasta** do original e aberto automaticamente no LibreOffice Writer.
+5. O arquivo otimizado (`<nome>_<dpi>dpi_q<quality>.odt`, ex.: `documento_300dpi_q80.odt`) será salvo na **mesma pasta** do original e aberto automaticamente no LibreOffice Writer.
+
+### Configuração padrão (JSON)
+
+Edite ou deixe o programa criar automaticamente:
+
+`%LOCALAPPDATA%\ComprimirODT300DPI\comprimir_odt_300dpi.json`
+
+```json
+{
+  "dpi": 300,
+  "quality": 80
+}
+```
+
+Via CLI, use `--prompt-settings` para o mesmo diálogo do menu personalizado.
 
 ---
 

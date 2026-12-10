@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.env
+
+# PyInstaller / Inno local build outputs
+build/
+dist/
+installer_out/
+*.pkg
+
+# OS / sync noise
+Thumbs.db
+Desktop.ini
+desktop.ini
+.DS_Store
+
+# Editor / IDE
+.idea/
+.vscode/
+*.swp
+*~
+
+# Local test scratch
+_test_tmp/
+*.bak_test

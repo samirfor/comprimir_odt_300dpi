@@ -1,5 +1,5 @@
 #define MyAppName "ComprimirODT300DPI"
-#define MyAppVersion "1.0.0"
+#define MyAppVersion "1.1.0"
 #define MyAppExeName "ComprimirODT300DPI.exe"
 
 [Setup]
@@ -16,11 +16,15 @@ PrivilegesRequired=lowest
 
 [Files]
 Source: "dist\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
+Source: "comprimir_odt_300dpi.json"; DestDir: "{app}"; Flags: onlyifdoesntexist
 
 [Registry]
-Root: HKCU; Subkey: "Software\Classes\SystemFileAssociations\.odt\shell\ComprimirODT300DPI"; ValueType: string; ValueName: ""; ValueData: "Comprimir imagens (300 DPI / JPEG 80%)"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\SystemFileAssociations\.odt\shell\ComprimirODT300DPI"; ValueType: string; ValueName: ""; ValueData: "Comprimir imagens (valores padrão)"; Flags: uninsdeletekey
 Root: HKCU; Subkey: "Software\Classes\SystemFileAssociations\.odt\shell\ComprimirODT300DPI"; ValueType: string; ValueName: "Icon"; ValueData: """{app}\{#MyAppExeName}"",0"
 Root: HKCU; Subkey: "Software\Classes\SystemFileAssociations\.odt\shell\ComprimirODT300DPI\command"; ValueType: string; ValueName: ""; ValueData: "cmd.exe /c """"{app}\{#MyAppExeName}"" ""%1"" --open --skip-first-body-image"""
+Root: HKCU; Subkey: "Software\Classes\SystemFileAssociations\.odt\shell\ComprimirODT300DPICustom"; ValueType: string; ValueName: ""; ValueData: "Comprimir com DPI/qualidade personalizados…"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\SystemFileAssociations\.odt\shell\ComprimirODT300DPICustom"; ValueType: string; ValueName: "Icon"; ValueData: """{app}\{#MyAppExeName}"",0"
+Root: HKCU; Subkey: "Software\Classes\SystemFileAssociations\.odt\shell\ComprimirODT300DPICustom\command"; ValueType: string; ValueName: ""; ValueData: "cmd.exe /c """"{app}\{#MyAppExeName}"" ""%1"" --open --skip-first-body-image --prompt-settings"""
 
 [UninstallDelete]
 Type: filesandordirs; Name: "{app}"

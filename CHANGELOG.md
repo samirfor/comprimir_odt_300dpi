@@ -6,6 +6,25 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 
 ---
 
+## [1.1.0] - 2026-12-10
+
+### Adicionado
+- Arquivo de configuração JSON `comprimir_odt_300dpi.json` com `dpi` e `quality` (criado automaticamente na primeira execução).
+  - Windows: `%LOCALAPPDATA%\ComprimirODT300DPI\comprimir_odt_300dpi.json`
+  - Linux: `~/.config/comprimir-odt-300dpi/comprimir_odt_300dpi.json`
+- Flag CLI `--prompt-settings`: abre diálogo (tkinter) para escolher DPI e qualidade JPEG, com checkbox **Salvar como padrão**.
+- Segunda entrada no menu de contexto: **Comprimir com DPI/qualidade personalizados…** (Windows Explorer, Nautilus e Dolphin).
+
+### Alterado
+- Entrada rápida do menu passou a usar os valores do JSON (rótulo **Comprimir imagens (valores padrão)**).
+- Nome do arquivo de saída usa o DPI real: `<nome>_<dpi>dpi_q<quality>.odt`.
+- Precedência dos valores: flags CLI → diálogo (`--prompt-settings`) → JSON → fallback 300/80.
+
+### Corrigido
+- Sufixo de saída que fixava `300dpi` mesmo quando `--dpi` era diferente.
+
+---
+
 ## [1.0.0] - 2026-12-10
 
 ### Adicionado
