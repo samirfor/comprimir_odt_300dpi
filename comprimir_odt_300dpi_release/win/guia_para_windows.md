@@ -2,7 +2,7 @@
 
 Este guia explica como utilizar, instalar e empacotar o **Comprimir ODT (300 DPI)** no **Windows 10/11**, incluindo uso portátil (sem Python instalado) e integração com o menu de contexto do **Windows Explorer**.
 
-> Para visão geral, funcionamento interno, caveats e licença MIT, consulte o [`README.md`](./README.md).
+> Para visão geral, funcionamento interno, caveats e licença MIT, consulte o [`README.md`](../README.md).
 
 ---
 

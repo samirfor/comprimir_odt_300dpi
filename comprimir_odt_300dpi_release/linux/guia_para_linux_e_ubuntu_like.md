@@ -2,7 +2,7 @@
 
 Este guia explica como utilizar e instalar o **Comprimir ODT (300 DPI)** em distribuições **Ubuntu, Linux Mint, Pop!\_OS, Debian** e derivados, incluindo ambiente virtual isolado (`venv`) e integração com gerenciadores de arquivos (**GNOME Files / Nautilus** e **KDE Dolphin**).
 
-> Para visão geral, funcionamento interno, caveats e licença MIT, consulte o [`README.md`](./README.md).
+> Para visão geral, funcionamento interno, caveats e licença MIT, consulte o [`README.md`](../README.md).
 
 ---
 

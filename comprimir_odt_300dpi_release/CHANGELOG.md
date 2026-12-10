@@ -26,7 +26,7 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
   - Ações de menu de contexto para gerenciadores de arquivos **GNOME Files (Nautilus)** e **KDE Dolphin**.
 - **Documentação:**
   - Criação do `README.md` global (visão geral, CLI, caveats, guia de contribuição e Licença MIT).
-  - Criação dos guias específicos `README_WINDOWS.md` e `README_LINUX.md`.
+  - Criação dos guias específicos `win/guia_para_windows.md` e `linux/guia_para_linux_e_ubuntu_like.md`.
 
 ### Alterado
 - **Arquitetura de execução:** migração da tentativa inicial via macros do LibreOffice Basic para processamento externo nativo em Python, eliminando limitações de ambiente UNO, bloqueios de `Shell()` e ausência de funções nativas de manipulação de strings/imagens no Basic.

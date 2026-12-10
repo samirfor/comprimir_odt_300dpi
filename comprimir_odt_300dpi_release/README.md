@@ -8,8 +8,8 @@ Ferramenta multiplataforma (Windows e Linux) desenvolvida para otimizar o tamanh
 
 Escolha o guia específico para o seu sistema operacional com instruções detalhadas de uso portátil (sem instalação), instalação com menu de contexto e empacotamento:
 
-* 🪟 **[Guia para Windows (`README_WINDOWS.md`)](./README_WINDOWS.md)** — Uso portátil (`.exe` ou Python), instalador via Inno Setup (`Setup_ComprimirODT300DPI.exe`) e integração com o menu de contexto do Windows Explorer.
-* 🐧 **[Guia para Linux / Ubuntu-like (`README_LINUX.md`)](./README_LINUX.md)** — Uso via linha de comando, instalador automático com ambiente isolado (`install_ubuntu.sh`) e integração com GNOME Files (Nautilus) e KDE Dolphin.
+* 🪟 **[Guia para Windows (`guia_para_windows.md`)](./win/guia_para_windows.md)** — Uso portátil (`.exe` ou Python), instalador via Inno Setup (`Setup_ComprimirODT300DPI.exe`) e integração com o menu de contexto do Windows Explorer.
+* 🐧 **[Guia para Linux / Ubuntu-like (`guia_para_linux_e_ubuntu_like.md`)](./linux/guia_para_linux_e_ubuntu_like.md)** — Uso via linha de comando, instalador automático com ambiente isolado (`install_ubuntu.sh`) e integração com GNOME Files (Nautilus) e KDE Dolphin.
 
 ---
 
