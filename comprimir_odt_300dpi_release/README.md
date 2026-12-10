@@ -73,7 +73,7 @@ Você tem total liberdade para usar, copiar, modificar, mesclar, publicar, distr
 ### Texto da Licença (MIT)
 
 ```text
-Copyright (c) 2026 - Autor Original do Projeto Comprimir ODT 300 DPI
+Copyright (c) 2026 - Samir C. Costa - Autor Original do Projeto Comprimir ODT 300 DPI
 
 É concedida permissão, gratuitamente, a qualquer pessoa que obtenha uma cópia
 deste software e dos arquivos de documentação associados (o "Software"), para
