@@ -28,7 +28,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install Pillow
 
-python comprimir_odt_300dpi.py "/caminho/para/documento.odt" --open --skip-first-body-image
+python comprimir_odt_300dpi.py "/caminho/para/documento.odt" --open
 ```
 
 ---
@@ -93,8 +93,8 @@ O arquivo `<nome>_<dpi>dpi_q<quality>.odt` será gerado na **mesma pasta** do or
 ### Via Terminal (CLI)
 
 ```bash
-comprimir-odt-300dpi documento.odt --open --skip-first-body-image
-comprimir-odt-300dpi documento.odt --prompt-settings --open --skip-first-body-image
+comprimir-odt-300dpi documento.odt --open
+comprimir-odt-300dpi documento.odt --prompt-settings --open
 ```
 
 ### Configuração padrão (JSON)
@@ -118,4 +118,4 @@ A desinstalação **não remove** este arquivo (preferências do usuário).
 
 * **`~/.local/bin` fora do `PATH`:** em instalações recém-criadas do Ubuntu, caso o comando `comprimir-odt-300dpi` não seja reconhecido imediatamente após a instalação local, encerre a sessão e faça login novamente (ou adicione `export PATH="$HOME/.local/bin:$PATH"` ao seu `~/.bashrc`).
 * **Abertura automática (`--open`):** no Linux, se o `soffice` / `libreoffice` não estiver nos caminhos padrão do Windows, o script utiliza o manipulador padrão do sistema (`xdg-open` / associação de arquivos `.odt`) caso não encontre o binário diretamente.
-* **Outros ambientes gráficos (XFCE / Thunar, MATE / Caja):** você pode adicionar uma ação personalizada apontando para `comprimir-odt-300dpi %F --open --skip-first-body-image` para arquivos com padrão `*.odt`.
+* **Outros ambientes gráficos (XFCE / Thunar, MATE / Caja):** você pode adicionar uma ação personalizada apontando para `comprimir-odt-300dpi %F --open` para arquivos com padrão `*.odt`.

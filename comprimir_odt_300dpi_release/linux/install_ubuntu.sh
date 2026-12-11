@@ -149,7 +149,7 @@ if [[ -n "\${NAUTILUS_SCRIPT_SELECTED_FILE_PATHS:-}" ]]; then
     [[ -z "\$file" ]] && continue
     case "\${file,,}" in
       *.odt)
-        "$BIN_LINK" "\$file" --open --skip-first-body-image $extra_flags
+        "$BIN_LINK" "\$file" --open $extra_flags
         ;;
     esac
   done <<< "\$NAUTILUS_SCRIPT_SELECTED_FILE_PATHS"
@@ -157,7 +157,7 @@ else
   for file in "\$@"; do
     case "\${file,,}" in
       *.odt)
-        "$BIN_LINK" "\$file" --open --skip-first-body-image $extra_flags
+        "$BIN_LINK" "\$file" --open $extra_flags
         ;;
     esac
   done
@@ -181,12 +181,12 @@ X-KDE-Submenu=Comprimir ODT
 [Desktop Action comprimirOdtPadrao]
 Name=Comprimir imagens (valores padrão)
 Icon=application-vnd.oasis.opendocument.text
-Exec=$BIN_LINK %F --open --skip-first-body-image
+Exec=$BIN_LINK %F --open
 
 [Desktop Action comprimirOdtPersonalizado]
 Name=Comprimir com DPI/qualidade personalizados…
 Icon=application-vnd.oasis.opendocument.text
-Exec=$BIN_LINK %F --open --skip-first-body-image --prompt-settings
+Exec=$BIN_LINK %F --open --prompt-settings
 EOF
 
 echo "[4/4] Concluído!"

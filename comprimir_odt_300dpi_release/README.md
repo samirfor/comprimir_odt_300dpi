@@ -54,13 +54,13 @@ Precedência: flags CLI → diálogo (`--prompt-settings`) → arquivo JSON → 
 Exemplo básico:
 
 ```bash
-python comprimir_odt_300dpi.py "documento.odt" --open --skip-first-body-image
+python comprimir_odt_300dpi.py "documento.odt" --open
 ```
 
 Exemplo com diálogo:
 
 ```bash
-python comprimir_odt_300dpi.py "documento.odt" --prompt-settings --open --skip-first-body-image
+python comprimir_odt_300dpi.py "documento.odt" --prompt-settings --open
 ```
 
 ## 🧾 Arquivo de configuração (`comprimir_odt_300dpi.json`)
@@ -84,7 +84,7 @@ O arquivo é criado automaticamente na primeira execução. No menu de contexto 
 ## ⚠️ Caveats, Limitações e Boas Práticas
 
 * **Salve o documento antes de comprimir:** o utilitário lê o arquivo `.odt` gravado no disco. Se o arquivo estiver aberto no LibreOffice Writer com alterações pendentes, pressione **Ctrl+S** antes de executar a compressão.
-* **Detecção da capa sem quebra de página:** o LibreOffice só grava a tag `<text:soft-page-break/>` no `content.xml` após o documento ter sido paginado e salvo. Se a sua capa não tiver uma quebra manual de página, utilize a flag `--skip-first-body-image` (já ativada por padrão nos instaladores) e confira visualmente a primeira página do arquivo gerado.
+* **Detecção da capa sem quebra de página:** o LibreOffice só grava a tag `<text:soft-page-break/>` no `content.xml` após o documento ter sido paginado e salvo. Se a sua capa não tiver uma quebra manual de página, utilize a flag opcional `--skip-first-body-image` e confira visualmente a primeira página do arquivo gerado.
 * **Imagens com transparência (PNG/RGBA):** o formato JPEG não suporta canal alfa (transparência). Imagens transparentes no corpo do texto terão o fundo convertido para **branco sólido (`#FFFFFF`)** antes da compressão.
 * **Imagens já muito compactadas:** imagens pequenas ou que já estavam fortemente comprimidas podem eventualmente apresentar variação mínima de tamanho (alguns KiB a mais) ao serem recodificadas para JPEG 80%.
 * **Backup:** embora o script nunca sobrescreva o arquivo original, mantenha sempre cópias de segurança de documentos críticos.

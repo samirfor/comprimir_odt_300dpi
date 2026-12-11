@@ -17,7 +17,7 @@ Não exige Python, `Pillow` ou qualquer dependência instalada na máquina.
 1. **Arrastar e soltar:** arraste um arquivo `.odt` diretamente sobre o ícone do `ComprimirODT300DPI.exe` no Windows Explorer.
 2. **Via Prompt de Comando (`cmd`) ou PowerShell:**
    ```powershell
-   .\ComprimirODT300DPI.exe "C:\caminho\para\documento.odt" --open --skip-first-body-image
+   .\ComprimirODT300DPI.exe "C:\caminho\para\documento.odt" --open
    ```
 
 ### Opção B: Diretamente pelo Python (ambiente de desenvolvimento)
@@ -25,7 +25,7 @@ Não exige Python, `Pillow` ou qualquer dependência instalada na máquina.
 Requer **Python 3.10+** e a biblioteca **Pillow** (`pip install pillow`):
 
 ```powershell
-python comprimir_odt_300dpi.py "C:\caminho\para\documento.odt" --open --skip-first-body-image
+python comprimir_odt_300dpi.py "C:\caminho\para\documento.odt" --open
 ```
 
 ---
@@ -75,10 +75,12 @@ Para desenvolvedores que desejam recompilar o executável e o instalador para di
 
 ```powershell
 python -m pip install pillow pyinstaller
-python -m PyInstaller --onefile --console --name "ComprimirODT300DPI" "comprimir_odt_300dpi.py"
+python -m PyInstaller --noconfirm ComprimirODT300DPI.spec
 ```
 
 O executável será criado em `dist\ComprimirODT300DPI.exe`.
+
+> Evite gerar o `.exe` diretamente em pastas sincronizadas (Google Drive / Dropbox): o PyInstaller pode gravar um binário corrompido (`Could not load PyInstaller's embedded PKG archive`). Prefira compilar em pasta local e depois copiar o resultado.
 
 ### 2. Compilar o instalador com Inno Setup
 

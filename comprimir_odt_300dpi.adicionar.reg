@@ -5,11 +5,11 @@ Windows Registry Editor Version 5.00
 "Icon"="\"C:\\Python315\\python.exe\",0"
 
 [HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.odt\shell\ComprimirODT300DPI\command]
-@="cmd.exe /k \"\"C:\\Python315\\python.exe\" \"C:\\Users\\S\\Dropbox\\work\\pefoce\\comprimir_odt_300dpi.py\" \"%1\" --open --skip-first-body-image\""
+@="cmd.exe /k \"\"C:\\Python315\\python.exe\" \"C:\\Users\\S\\Dropbox\\work\\pefoce\\comprimir_odt_300dpi.py\" \"%1\" --open\""
 
 [HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.odt\shell\ComprimirODT300DPICustom]
 @="Comprimir com DPI/qualidade personalizados…"
 "Icon"="\"C:\\Python315\\python.exe\",0"
 
 [HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.odt\shell\ComprimirODT300DPICustom\command]
-@="cmd.exe /k \"\"C:\\Python315\\python.exe\" \"C:\\Users\\S\\Dropbox\\work\\pefoce\\comprimir_odt_300dpi.py\" \"%1\" --open --skip-first-body-image --prompt-settings\""
+@="cmd.exe /k \"\"C:\\Python315\\python.exe\" \"C:\\Users\\S\\Dropbox\\work\\pefoce\\comprimir_odt_300dpi.py\" \"%1\" --open --prompt-settings\""
